@@ -70,3 +70,43 @@ In the end we need to push commits with force flag (other wise git will ask us t
 ```
 git push --force-with-lease
 ```
+# Borrowing changes from rel without using jenkins (or changes from another branch)
+
+
+First, we need to have latest changes on base branch which we want to rebase  (I will do it for rel_8.1)
+
+1. Go to rel_8.1
+
+```
+git checkout rel_8.1
+```
+
+2. Update latest changes
+
+```
+git pull 
+```
+or
+```
+git pull –-rebase
+```
+
+
+3. Go to branch which you want to update with rel changes 
+
+```
+git checkout  test_123
+```
+
+4. Do the update on your branch
+
+```
+git pull -–rebase origin  rel_8.1
+```
+
+
+5. Push with force to remote
+
+```
+git push --force-with-lease
+```
